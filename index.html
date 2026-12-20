@@ -1,14 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="yandex-verification" content="ac9d8b8b09d5eb591" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fallionproject</title>
-<meta name="description" content="Fallion Project — интерактивный проект о камнях, траве и терраформировании">
 <style>
-
-:root{
+  :root{
     --bg:#05070a; --ink:#e9e7e2; --dim:#9aa3ad; --accent:#7ec96b; --accent2:#cfe8c4;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -113,6 +110,27 @@
     border:1px solid rgba(126,201,107,.3);
   }
   .support-box p{color:var(--dim); max-width:520px; line-height:1.65; margin-bottom:24px}
+  /* ---------- магазин ---------- */
+  .shop-tabs{display:flex; gap:10px; margin-top:36px; justify-content:center; flex-wrap:wrap}
+  .shop-tab{
+    padding:10px 26px; border-radius:999px; cursor:pointer; font-size:14px;
+    letter-spacing:.3px; color:var(--dim); border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04);
+    transition:color .2s, border-color .2s, background .2s;
+  }
+  .shop-tab:hover{color:#fff}
+  .shop-tab.active{
+    color:#08120a; background:linear-gradient(135deg,#3f7a34,#6fbe58);
+    border-color:transparent; font-weight:600;
+  }
+  .shop-panel{
+    margin-top:30px; padding:40px 36px; border-radius:22px; text-align:center;
+    background:linear-gradient(160deg, rgba(63,122,52,.12), rgba(20,26,22,.5));
+    border:1px solid rgba(126,201,107,.25);
+  }
+  .stock{font-size:clamp(20px,2.6vw,28px); font-weight:600; color:var(--accent2)}
+  .stock span{color:var(--accent)}
+  .empty{margin-top:14px; color:var(--dim); font-size:14.5px}
   footer{padding:60px 0 40px; text-align:center; color:#5d666f; font-size:13px}
   #toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
@@ -130,7 +148,7 @@
   <nav>
     <a href="#hero">Главная</a>
     <a href="#about">О проекте</a>
-    <a href="#support">Поддержать</a>
+    <a href="#shop">Магазин</a>
   </nav>
 </header>
 
@@ -142,7 +160,7 @@
     <h1>Вы в верном месте</h1>
     <div class="hero-actions">
       <a class="btn primary" href="#about">О проекте</a>
-      <a class="btn" href="#support">Поддержать</a>
+      <a class="btn" href="#shop">Магазин</a>
     </div>
   </div>
   <div class="hint">Проведи курсором по камню — мох прорастёт быстрее</div>
@@ -159,20 +177,15 @@
   </div>
 </section>
 
-<section id="support" class="pad">
-  <h2>Поддержать</h2>
-  <p class="sub">Проект развивается на энтузиазме. Любая поддержка помогает двигаться дальше.</p>
-  <div class="support-box">
-    <p>Выбери удобный способ — кнопка откроет страницу поддержки в новой вкладке.</p>
-    <!-- Замени ссылки на свои личные:
-         ЮMoney:        https://yoomoney.ru/to/НОМЕР_КОШЕЛЬКА
-         DonationAlerts: https://donationalerts.com/r/ТВОЙ_НИК
-         Boosty:         https://boosty.to/ТВОЙ_НИК -->
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
-      <a class="btn primary" href="https://yoomoney.ru" target="_blank" rel="noopener">ЮMoney</a>
-      <a class="btn primary" href="https://donationalerts.com" target="_blank" rel="noopener">DonationAlerts</a>
-      <a class="btn primary" href="https://boosty.to" target="_blank" rel="noopener">Boosty</a>
-    </div>
+<section id="shop" class="pad">
+  <h2>Магазин</h2>
+  <p class="sub">Тут появятся товары проекта — заглядывай позже.</p>
+  <div class="shop-tabs">
+    <button class="shop-tab active" data-tab="goods" type="button">Товары</button>
+  </div>
+  <div class="shop-panel" id="tab-goods">
+    <div class="stock">В наличии: <span>0</span></div>
+    <p class="empty">Пока пусто — товары в пути 🌱</p>
   </div>
 </section>
 
@@ -408,6 +421,16 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------- вкладки магазина ---------- */
+document.querySelectorAll('.shop-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.shop-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.shop-panel').forEach(p=>p.style.display='none');
+    tab.classList.add('active');
+    document.getElementById('tab-'+tab.dataset.tab).style.display='block';
+  });
+});
 
 /* ---------- интерфейс ---------- */
 </script>
